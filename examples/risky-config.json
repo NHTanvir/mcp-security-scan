@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "files": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/"]
+    },
+    "database": {
+      "command": "uvx",
+      "args": ["some-db-server==1.4.0"],
+      "env": { "DATABASE_URL": "postgres://admin:not-a-real-password@db.example.com/app" }
+    },
+    "remote": {
+      "url": "http://mcp.example.com/sse",
+      "alwaysAllow": ["*"]
+    }
+  }
+}
