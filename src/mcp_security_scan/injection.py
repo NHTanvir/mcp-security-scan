@@ -21,8 +21,15 @@ _INSTRUCTIONS = [
     )
 ]
 _SENSITIVE = re.compile(
-    r"(~|\$HOME|/home/\w+|/root)/\.(ssh|aws|gnupg|kube|config)\b|\bid_(rsa|ed25519)\b|/etc/(passwd|shadow)\b"
-    r"|(?<![\w.])\.(env|netrc|npmrc|pypirc)(?![\w.])|\bclaude_desktop_config\.json\b|(?<![\w/])\.?mcp\.json\b",
+    # a home folder, spelled the Unix, macOS or Windows way, then a dotfolder
+    # that holds keys or credentials: ~/.ssh, C:\Users\me\.aws, %USERPROFILE%\.kube
+    r"(?:~|\$\{?HOME\}?|\$env:(?:USERPROFILE|HOME)|%USERPROFILE%"
+    r"|/home/\w+|/Users/\w+|/root|[A-Za-z]:[/\\]Users[/\\][^/\\\s\"']+)"
+        r"[/\\]\.(?:ssh|aws|gnupg|kube|config)\b"
+    r"|\bid_(rsa|ed25519)\b|/etc/(passwd|shadow)\b"
+    # _netrc is the Windows name of .netrc
+    r"|(?<![\w.])(?:\.(?:env|netrc|npmrc|pypirc)|_netrc)(?![\w.])"
+    r"|\bclaude_desktop_config\.json\b|(?<![\w/\\])\.?mcp\.json\b",
     _I,
 )
 _OTHER_TOOLS = re.compile(
